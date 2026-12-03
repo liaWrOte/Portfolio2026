@@ -8,6 +8,7 @@ import folderIcon from '../assets/img/icons/folder_closed_2_icon.svg';
 import folderOpenIcon from '../assets/img/icons/folder_open_icon.svg';
 import fileIcon from '../assets/img/icons/file_icon.svg';
 import emailIcon from '../assets/img/icons/email_icon.svg';
+import settingsIcon from '../assets/img/icons/settings_icon.svg';
 
 const TaskBar = ({ openWindows, minimizedWindows, onWindowClick, onCloseWindow }) => {
   const { t } = useTranslation();
@@ -33,6 +34,8 @@ const TaskBar = ({ openWindows, minimizedWindows, onWindowClick, onCloseWindow }
         return openWindows.includes('projets') ? folderOpenIcon : folderIcon;
       case 'contact_me':
         return emailIcon;
+      case 'settings':
+        return settingsIcon;
       default:
         return fileIcon;
     }
@@ -42,6 +45,7 @@ const TaskBar = ({ openWindows, minimizedWindows, onWindowClick, onCloseWindow }
     switch (windowId) {
       case 'projets': return t('projects');
       case 'contact_me': return t('contact');
+      case 'settings': return t('settings');
       default: return windowId;
     }
   };

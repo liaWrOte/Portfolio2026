@@ -31,7 +31,7 @@ const translations = {
     folder_brand_design: 'Brand Design',
     under_construction: 'En construction',
     settings: 'Paramètres',
-    contact_available: 'À LA RECHERCHE DE NOUVEAUX DÉFIS',
+    contact_available: 'DISPONIBLE · SUISSE / REMOTE',
     contact_rights: 'TOUS DROITS RÉSERVÉS',
     mobile_notice: "L'expérience complète est conçue pour ordinateur.",
     // ArtQuiz
@@ -73,7 +73,7 @@ const translations = {
     folder_brand_design: 'Brand Design',
     under_construction: 'Under construction',
     settings: 'Settings',
-    contact_available: 'OPEN TO NEW OPPORTUNITIES',
+    contact_available: 'AVAILABLE · SWITZERLAND / REMOTE',
     contact_rights: 'ALL RIGHTS RESERVED',
     mobile_notice: 'The full experience is designed for desktop.',
     // ArtQuiz
