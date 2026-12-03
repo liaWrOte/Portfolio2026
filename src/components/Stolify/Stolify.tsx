@@ -54,6 +54,8 @@ const Stolify = () => {
   const discAngleRef = useRef(0);
   const discAnimRef = useRef<number | null>(null);
   const trackChangeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const liveRef = useRef<HTMLDivElement>(null);
+  const isPlayingRef = useRef(false);
 
   const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t);
 
@@ -103,10 +105,14 @@ const Stolify = () => {
     if (disc) disc.setAttribute('transform', `rotate(0, ${DISC_CX}, ${DISC_CY})`);
   };
 
-  // Keep the ref in sync with the state
+  // Keep refs in sync with state
   useEffect(() => {
     currentIndexRef.current = currentTrackIndex;
   }, [currentTrackIndex]);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
 
   useEffect(() => {
     audioRef.current.volume = 0.5;
@@ -138,16 +144,32 @@ const Stolify = () => {
 
   // Add event listeners to SVG elements
   const addSVGEventListeners = () => {
+    const labels: Record<string, string> = {
+      '#play':     'Lire',
+      '#pause':    'Pause',
+      '#next':     'Piste suivante',
+      '#previous': 'Piste précédente',
+    };
+
     const setupBtn = (selector: string, handler: () => void) => {
       const el = document.querySelector(selector) as SVGElement | null;
       if (!el) return;
       el.style.cursor = 'pointer';
       el.style.transition = 'opacity 0.08s ease';
-      // pointer-events: bounding-box makes the entire rectangular area clickable
       el.setAttribute('pointer-events', 'bounding-box');
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', labels[selector] ?? selector);
       el.addEventListener('click', (e) => {
         e.stopPropagation();
         handler();
+      });
+      el.addEventListener('keydown', (e: Event) => {
+        const ke = e as KeyboardEvent;
+        if (ke.key === 'Enter' || ke.key === ' ') {
+          ke.preventDefault();
+          handler();
+        }
       });
       el.addEventListener('mousedown', () => {
         el.style.opacity = '0.45';
@@ -475,15 +497,39 @@ const Stolify = () => {
 
   // Update the title and image when the track changes
   useEffect(() => {
-    // Wait for the SVG to be loaded
     setTimeout(() => {
       updateTrackTitle();
       updateCoverImage();
+      if (liveRef.current) {
+        liveRef.current.textContent = `Piste : ${tracks[currentTrackIndex].title}`;
+      }
     }, 200);
   }, [currentTrackIndex]);
 
+  // Space = play/pause quand le focus est n'importe où dans la fenêtre Stolify
+  useEffect(() => {
+    const handleSpace = (e: KeyboardEvent) => {
+      if (e.key !== ' ') return;
+      const stolifyWindow = document.querySelector('[data-window-id="stolify"]');
+      if (!stolifyWindow?.contains(document.activeElement)) return;
+      // Laisser les range inputs gérer leurs propres touches
+      if ((document.activeElement as HTMLElement)?.tagName === 'INPUT') return;
+      // Laisser les role=button SVG gérer leur propre Space
+      if ((document.activeElement as HTMLElement)?.getAttribute('role') === 'button') return;
+      e.preventDefault();
+      isPlayingRef.current ? pause() : play();
+    };
+    document.addEventListener('keydown', handleSpace);
+    return () => document.removeEventListener('keydown', handleSpace);
+  }, []);
+
   return (
-    <div className="stolify-wrapper">
+    <div
+      className="stolify-wrapper"
+      role="region"
+      aria-label="Stolify — lecteur vinyle"
+    >
+      <div ref={liveRef} aria-live="polite" aria-atomic="true" className="sr-only" />
       <div className="stolify-container" id="stolify-ui">
         {svgContent ? (
           <div dangerouslySetInnerHTML={{ __html: svgContent }} />
@@ -502,6 +548,7 @@ const Stolify = () => {
             step={0.01}
             value={volume}
             onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
+            aria-label="Volume"
             className="vol-slider"
             style={{ '--pct': `${Math.round(volume * 100)}%` } as React.CSSProperties}
           />

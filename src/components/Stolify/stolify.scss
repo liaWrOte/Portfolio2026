@@ -7,6 +7,12 @@
   flex-direction: column;
 }
 
+// Focus ring for SVG interactive elements (play, pause, next, previous)
+#stolify-ui svg [role="button"]:focus-visible {
+  outline: 2px solid $orange;
+  outline-offset: 3px;
+}
+
 .stolify-container {
   display: flex;
   position: relative;
@@ -144,8 +150,13 @@
     );
     cursor: pointer;
     border-radius: 0;
-    outline: none;
+    outline: none; // supprimé par :focus-visible ci-dessous
     border: none;
+
+    &:focus-visible {
+      outline: 2px solid $orange;
+      outline-offset: 4px;
+    }
 
     &::-webkit-slider-runnable-track {
       width: 2px;

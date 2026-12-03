@@ -104,14 +104,57 @@ const Window: React.FC<WindowProps> = ({
 
   const getZIndex = (windowId: string) => zIndexes[windowId] ?? 1;
 
+  // Stores the element that had focus when each window was opened
+  const triggerElementsRef = useRef<Map<string, HTMLElement>>(new Map());
+
   const prevOpenWindowsRef = useRef<any[]>([]);
   useEffect(() => {
     const prev = prevOpenWindowsRef.current;
     const newlyOpened = (openWindows || []).filter((id) => !prev.includes(id));
-    newlyOpened.forEach((id) => bringToFront(id));
+    newlyOpened.forEach((id) => {
+      bringToFront(id);
+      // Store the trigger: the focused element if meaningful, otherwise the desktop icon
+      const active = document.activeElement as HTMLElement | null;
+      const desktopIcon = document.querySelector<HTMLElement>(`[data-item-id="${id}"]`);
+      const trigger = (active && active !== document.body) ? active : desktopIcon;
+      if (trigger) {
+        triggerElementsRef.current.set(id, trigger);
+      }
+      // For auto-opened windows (no fly animation), move focus directly.
+      // Windows with an animation are hidden during it; onComplete handles focus there.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const windowEl = document.querySelector<HTMLElement>(`[data-window-id="${id}"]`);
+          if (!windowEl || windowEl.style.visibility === 'hidden') return;
+          const focusable = windowEl.querySelector<HTMLElement>(
+            'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          );
+          focusable?.focus();
+        });
+      });
+    });
     prevOpenWindowsRef.current = openWindows || [];
-
   }, [openWindows]);
+
+  // Restore focus to the trigger element (or desktop icon fallback) when a window is closed.
+  // setTimeout(0) ensures we fire AFTER the browser's own focus restoration on DOM removal.
+  useEffect(() => {
+    const handleClose = (e: Event) => {
+      const { windowId } = (e as CustomEvent).detail;
+      const trigger = triggerElementsRef.current.get(windowId);
+      triggerElementsRef.current.delete(windowId);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const target = (trigger && document.contains(trigger))
+            ? trigger
+            : document.querySelector<HTMLElement>(`[data-item-id="${windowId}"]`);
+          target?.focus();
+        });
+      });
+    };
+    document.addEventListener('window-close', handleClose);
+    return () => document.removeEventListener('window-close', handleClose);
+  }, []);
 
   useEffect(() => {
     if (windowItemId && openWindows && openWindows.includes(windowItemId)) {

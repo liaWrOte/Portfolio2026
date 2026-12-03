@@ -61,6 +61,7 @@ const Item = ({
       onClick={() => openWindowFunc(triggerOpen)}
       onKeyDown={handleKeyDown}
       {...(dataTaskbarId ? { 'data-taskbar-id': dataTaskbarId } : {})}
+      {...(!inWindow && itemId ? { 'data-item-id': itemId } : {})}
     >
       {clickTrigger === 'simple' && (
         <div>
