@@ -28,11 +28,13 @@
 .gallery-caption {
   margin-top: 8px;
   text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 1rem;
   line-height: 1.5;
 
   p {
     margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
   }
 }
 
@@ -79,6 +81,11 @@
   }
 }
 
+/* Project title — padding-right prevents overlap with the absolute link button */
+.project-title {
+  padding-right: 8rem;
+}
+
 /* Project link button */
 .project-link-button {
   position: absolute;
@@ -113,12 +120,17 @@
 
 /* Markdown content styles */
 .markdown-content {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
+    font-family: 'Space Grotesk', sans-serif;
     margin: 16px 0 8px 0;
     font-weight: bold;
     line-height: 1.3;
@@ -145,8 +157,8 @@
 
   p {
     margin: 12px 0;
-    font-size: 1rem;
-    line-height: 1.6rem;
+    font-size: 1.05rem;
+    line-height: 1.75rem;
   }
 
   ul,
@@ -157,8 +169,8 @@
 
   li {
     margin: 6px 0;
-    font-size: 1rem;
-    line-height: 1.6rem;
+    font-size: 1.05rem;
+    line-height: 1.75rem;
   }
 
   ul li {
@@ -265,6 +277,7 @@
 }
 
 .info-value {
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 1rem;
 }
 
@@ -282,6 +295,25 @@
   border: 1px solid $dark-brown;
   border-radius: 3px;
   letter-spacing: 0.03em;
+}
+
+.project-description {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.paragraph-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.paragraph-description {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
 .project-paragraph {
@@ -440,10 +472,10 @@
   margin-top: 0.75rem;
   text-align: center;
   font-size: 1rem;
-  font-family: monospace;
+  font-family: 'Space Grotesk', sans-serif;
   max-width: 80vw;
 
-  p { margin: 4px 0; line-height: 1.4; }
+  p { margin: 4px 0; line-height: 1.4; font-family: 'Space Grotesk', sans-serif; }
   strong, b { font-weight: bold; }
   em, i     { font-style: italic; }
 }
