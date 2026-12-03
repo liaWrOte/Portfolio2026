@@ -13,14 +13,20 @@ import DesktopBottomBar from '../DesktopBottomBar/DesktopBottomBar';
 import cloud from '../assets/img/cloud.svg';
 import folderClosed2Icon from '../assets/img/icons/folder_closed_2_icon.svg';
 import emailIcon from '../assets/img/icons/email_icon.svg';
+import settingsIcon from '../assets/img/icons/settings_icon.svg';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useSettings } from '../../contexts/SettingsContext';
 import { getWindowTargetPosition } from '../../utils/windowPosition';
 import { backendUrl, mediaUrl } from '../../middlewares/env';
 
 export const Desktop = ({ displayWindowItem, displayImageItem, displayWindow, ...props }) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const { reduceMotion } = useSettings();
+  const prefersReducedMotionRef = useRef(reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    prefersReducedMotionRef.current = reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }, [reduceMotion]);
 
   // windowItemId is updated by OPEN_WINDOW on every item click
   // (projets, resume, contact_me, stolify, artquiz...), so it always
@@ -94,7 +100,7 @@ export const Desktop = ({ displayWindowItem, displayImageItem, displayWindow, ..
     // Read the actual size of the window that just opened
     const windowEl = document.querySelector<HTMLElement>(`[data-window-id="${windowItemId}"]`);
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotionRef.current) {
       if (windowEl) windowEl.style.visibility = '';
       return;
     }
@@ -140,7 +146,7 @@ export const Desktop = ({ displayWindowItem, displayImageItem, displayWindow, ..
   useEffect(() => {
     const handleMinimize = (e: Event) => {
       const { windowId } = (e as CustomEvent).detail;
-      if (prefersReducedMotion) {
+      if (prefersReducedMotionRef.current) {
         dispatch(minimizeWindow(windowId));
         return;
       }
@@ -203,7 +209,7 @@ export const Desktop = ({ displayWindowItem, displayImageItem, displayWindow, ..
   useEffect(() => {
     const handleRestore = (e: Event) => {
       const { windowId } = (e as CustomEvent).detail;
-      if (prefersReducedMotion) {
+      if (prefersReducedMotionRef.current) {
         dispatch(openWindow(windowId));
         return;
       }
@@ -266,7 +272,7 @@ export const Desktop = ({ displayWindowItem, displayImageItem, displayWindow, ..
   useEffect(() => {
     const handleClose = (e: Event) => {
       const { windowId } = (e as CustomEvent).detail;
-      if (prefersReducedMotion) {
+      if (prefersReducedMotionRef.current) {
         dispatch(closeWindow(windowId));
         return;
       }
@@ -323,7 +329,7 @@ export const Desktop = ({ displayWindowItem, displayImageItem, displayWindow, ..
       const windowEl = document.querySelector<HTMLElement>(`[data-window-id="${windowId}"]`);
       if (!windowEl) return;
 
-      if (prefersReducedMotion) {
+      if (prefersReducedMotionRef.current) {
         windowEl.classList.toggle('full');
         return;
       }
@@ -422,6 +428,15 @@ export const Desktop = ({ displayWindowItem, displayImageItem, displayWindow, ..
         outWindowLabel={t('contact')}
         triggerOpen="openWindow"
         srcImg={emailIcon}
+      />
+      {/* Item settings */}
+      <Item
+        key="settings"
+        inWindow={false}
+        itemId="settings"
+        outWindowLabel={t('settings')}
+        triggerOpen="openWindow"
+        srcImg={settingsIcon}
       />
 
       <div

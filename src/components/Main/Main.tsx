@@ -9,6 +9,7 @@ import { mediaUrl } from '../../middlewares/env';
 import { Desktop } from '../Desktop/Desktop';
 import DesktopBottomBar from '../DesktopBottomBar/DesktopBottomBar';
 import LoadingScreen from '../LoadingScreen/LoadingScreen';
+import { useSettings } from '../../contexts/SettingsContext';
 
 const DEEP_LINKS: Record<string, string> = {
   '/projets':    'projets',
@@ -193,6 +194,7 @@ const Main: React.FC<MainProps> = ({ fetchProjects, fileSystem, loadingState }) 
   const desktopRef = useRef<HTMLDivElement>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const dispatch = useDispatch();
+  const { soundOff } = useSettings();
 
   // Auto-open contact.me on desktop load (not on deep links)
   useEffect(() => {
@@ -238,7 +240,7 @@ const Main: React.FC<MainProps> = ({ fetchProjects, fileSystem, loadingState }) 
 
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!rm) {
+    if (!rm && !soundOff) {
       try {
         const ctx = audioCtxRef.current;
         if (ctx) {

@@ -55,7 +55,19 @@ const ScrambleText: React.FC<ScrambleTextProps> = ({ text, className, tag: Tag =
     return () => clearInterval(id);
   }, [text, language]);
 
-  return <Tag className={className} aria-label={text}>{displayed}</Tag>;
+  // For headings, aria-label is valid and keeps heading semantics for AT.
+  // For generic elements (span, p), hide the animated content and provide
+  // the final text via a visually-hidden span instead.
+  const isHeading = /^h[1-6]$/.test(Tag as string);
+  if (isHeading) {
+    return <Tag className={className} aria-label={text}>{displayed}</Tag>;
+  }
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <Tag className={className} aria-hidden="true">{displayed}</Tag>
+    </>
+  );
 };
 
 export default ScrambleText;

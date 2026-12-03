@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useTranslation } from '../../contexts/LanguageContext';
+import { useSettings } from '../../contexts/SettingsContext';
 import ScrambleText from '../ScrambleText/ScrambleText';
 import cvPhoto from '../assets/img/cv/photo_portrait.webp';
 import './contact-me.scss';
@@ -12,11 +13,12 @@ const CONTACTS = [
 
 const ContactMe: React.FC = () => {
   const { t } = useTranslation();
+  const { reduceMotion } = useSettings();
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!rootRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const els = rootRef.current.querySelectorAll<HTMLElement>('.cm-in');
     gsap.fromTo(
       els,
@@ -63,7 +65,7 @@ const ContactMe: React.FC = () => {
         {CONTACTS.map((c) => (
           <li key={c.num} className="cm-link-row cm-in">
             <a href={c.href} target="_blank" rel="noopener noreferrer" className="cm-link">
-              <span className="cm-num">{c.num}</span>
+              <span className="cm-num" aria-hidden="true">{c.num}</span>
               <span className="cm-sep">/</span>
               <span className="cm-label">{c.label}</span>
               <span className="cm-fill" />

@@ -20,6 +20,7 @@ import IconGrid from '../../containers/iconGrid';
 import Stolify from '../Stolify/Stolify';
 import ArtQuizApp from '../ArtQuiz/App';
 import ContactMe from '../ContactMe/ContactMe';
+import SettingsPanel from '../SettingsPanel/SettingsPanel';
 
 interface WindowProps {
   windowItemId: string;
@@ -51,10 +52,11 @@ const Window: React.FC<WindowProps> = ({
     return getWindowTargetPosition(windowId, openWindows);
   };
 
-  const projetsPos = getDefaultPosition('projets');
-  const contactPos = getDefaultPosition('contact_me');
-  const stolifyPos = getDefaultPosition('stolify');
-  const artquizPos = getDefaultPosition('artquiz');
+  const projetsPos  = getDefaultPosition('projets');
+  const contactPos  = getDefaultPosition('contact_me');
+  const stolifyPos  = getDefaultPosition('stolify');
+  const artquizPos  = getDefaultPosition('artquiz');
+  const settingsPos = getDefaultPosition('settings');
 
   const [, forceRerender] = useState(0);
   useEffect(() => {
@@ -118,11 +120,12 @@ const Window: React.FC<WindowProps> = ({
 
   const getWindowLabel = (windowId) => {
     switch (windowId) {
-      case 'projets': return t('projects');
+      case 'projets':   return t('projects');
       case 'contact_me': return t('contact');
-      case 'artquiz': return t('artquiz');
-      case 'stolify': return t('stolify');
-      default: return windowId;
+      case 'artquiz':   return t('artquiz');
+      case 'stolify':   return t('stolify');
+      case 'settings':  return t('settings');
+      default:          return windowId;
     }
   };
 
@@ -262,6 +265,33 @@ const Window: React.FC<WindowProps> = ({
             <div className="window-item-container artquiz-window" style={{ width: '100%', height: '100%' }}>
               <ArtQuizApp />
             </div>
+          </div>
+        </Draggable>
+      )}
+      {shouldDisplayWindow('settings') && (
+        <Draggable
+          bounds={'.App'}
+          onStart={() => handleZIndex('settings')}
+          handle={'.window-header-container'}
+          defaultPosition={settingsPos}
+        >
+          <div
+            className="window settings-window"
+            role="dialog"
+            aria-modal="true"
+            aria-label={getWindowLabel('settings')}
+            key={'settings'}
+            onClick={() => handleZIndex('settings')}
+            style={{ width: '460px', zIndex: getZIndex('settings') }}
+            data-window-id="settings"
+          >
+            <WindowHeader
+              label={getWindowLabel('settings')}
+              itemId={'settings'}
+              useOnlyLabel={true}
+              hideExpandButton={true}
+            />
+            <SettingsPanel />
           </div>
         </Draggable>
       )}

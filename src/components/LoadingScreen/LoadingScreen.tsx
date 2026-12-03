@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import './loading-screen.scss';
 import LogoSvg from '../Logo/LogoSvg';
+import { useSettings } from '../../contexts/SettingsContext';
 
 interface Props {
   onComplete: () => void;
@@ -29,6 +30,7 @@ const lines = [
 const STAGGER = 0.09;
 
 const LoadingScreen: React.FC<Props> = ({ onComplete }) => {
+  const { reduceMotion } = useSettings();
   const screenRef = useRef<HTMLDivElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
@@ -51,7 +53,7 @@ const LoadingScreen: React.FC<Props> = ({ onComplete }) => {
     const lineEls = Array.from(messages.querySelectorAll<HTMLElement>('.loading-line'));
     if (!lineEls.length) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       onComplete();
       return;
     }

@@ -12,6 +12,7 @@ import { useTranslation } from '../../contexts/LanguageContext';
 
 import stolifyIcon from '../assets/img/icons/stolify_icon.svg';
 import artquizIcon from '../assets/img/icons/artquiz_icon.svg';
+import settingsIcon from '../assets/img/icons/settings_icon.svg';
 
 const DesktopBottomBar = ({ openWindows, minimizedWindows, onOpenWindow, onCloseWindow }) => {
   const { t, language } = useTranslation();
@@ -65,7 +66,7 @@ const DesktopBottomBar = ({ openWindows, minimizedWindows, onOpenWindow, onClose
             }
           }}
         >
-          <img src={artquizIcon} alt="ArtQuiz" />
+          <img src={artquizIcon} alt="" aria-hidden="true" />
           <ScrambleText text="ArtQuiz" />
           {wipKey > 0 && (
             <span key={wipKey} className="wip-tooltip" onAnimationEnd={() => setWipKey(0)}>
@@ -82,6 +83,14 @@ const DesktopBottomBar = ({ openWindows, minimizedWindows, onOpenWindow, onClose
       </div>
 
       <div className="datetime-container">
+        <button
+          className="settings-btn"
+          onClick={() => onOpenWindow('settings')}
+          aria-label={t('settings')}
+          title={t('settings')}
+        >
+          <img src={settingsIcon} alt="" aria-hidden="true" />
+        </button>
         <div className="datetime-text">
           <span className="time"><ScrambleText text={hour} /></span>
           <span className="date"><ScrambleText text={date} /></span>

@@ -146,7 +146,8 @@
 
 .cm-role {
   font-size: 0.72rem;
-  color: $orange;
+  color: $dark-brown;
+  opacity: 0.65;
   letter-spacing: 0.12em;
   margin-top: 0.45rem;
   margin-bottom: 0;
@@ -204,8 +205,8 @@
 
 .cm-num {
   font-size: 0.62rem;
-  color: $orange;
-  opacity: 0.6;
+  color: $dark-brown;
+  opacity: 0.45;
   min-width: 1.4rem;
   transition: opacity 0.15s;
 }
@@ -256,7 +257,7 @@
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: $green;
+  color: $dark-brown;
 
   &::before { content: '░░'; opacity: 0.45; }
   &::after  { content: '░░'; opacity: 0.45; }
