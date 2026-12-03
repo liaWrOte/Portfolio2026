@@ -230,14 +230,39 @@
 .ms-contact-block {
   border: 2px solid $dark-brown;
   box-shadow: -5px 5px 0 $orange, -5px 5px 0 2px $dark-brown;
-  padding: 1rem 1.25rem;
+  padding: 0;
   background: $cray;
+  overflow: hidden;
+}
+
+.ms-profile-card {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid rgba($dark-brown, 0.2);
+}
+
+.ms-profile-photo {
+  width: 90px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center top;
+  border-right: 1px solid rgba($dark-brown, 0.2);
+}
+
+.ms-profile-info {
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .ms-name { font-size: 0.85rem; }
+  .ms-role { font-size: 0.72rem; }
 }
 
 .ms-contacts {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0.75rem 1.25rem 0.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -262,14 +287,15 @@
   min-width: 5rem;
 }
 
-.ms-contact-sep { opacity: 0.4; }
-.ms-contact-value { opacity: 0.75; }
+.ms-contact-sep { opacity: 0.4; flex-shrink: 0; }
+.ms-contact-value { opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .ms-available {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   margin: 0.9rem 0 0;
+  padding: 0 1.25rem 1rem;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.06em;

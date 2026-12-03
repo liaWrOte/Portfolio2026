@@ -7,11 +7,13 @@ import ScrambleText from '../ScrambleText/ScrambleText';
 import { useTranslation } from '../../contexts/LanguageContext';
 import { mediaUrl } from '../../middlewares/env';
 import { fetchProjects } from '../../actions/main';
+import cvPhoto from '../assets/img/cv/photo_portrait.webp';
 import './mobile-screen.scss';
 
 const CONTACTS = [
-  { label: 'LINKEDIN', value: '/in/sandrine-mze', href: 'https://www.linkedin.com/in/sandrinemze/' },
-  { label: 'GITHUB',   value: 'github.com/liaWrOte', href: 'https://github.com/liaWrOte' },
+  { label: 'LINKEDIN',   value: '/in/sandrine-mze',              href: 'https://www.linkedin.com/in/sandrinemze/' },
+  { label: 'GITHUB',     value: 'github.com/liaWrOte',           href: 'https://github.com/liaWrOte' },
+  { label: 'LIGHTHOUSE', value: '95 perf · 100 a11y · 100 bp',  href: 'https://googlechrome.github.io/lighthouse/viewer/?psiurl=https%3A%2F%2Fsandrinemze.netlify.app%2Fcontact.me&strategy=desktop&category=performance&category=accessibility&category=best-practices&locale=fr&utm_source=lh-chrome-ext' },
 ];
 
 const MobileProjectCard: React.FC<{ project: any }> = ({ project }) => {
@@ -160,6 +162,13 @@ const MobileScreen: React.FC = () => {
       <section className="ms-section" aria-label={t('contact')}>
         <p className="ms-prompt">C:\PORTFOLIO\{t('contact').toUpperCase()}&gt;</p>
         <div className="ms-contact-block">
+          <div className="ms-profile-card">
+            <img src={cvPhoto} alt="Sandrine M'Ze" className="ms-profile-photo" />
+            <div className="ms-profile-info">
+              <p className="ms-name">SANDRINE M'ZE</p>
+              <ScrambleText text={t('developer')} tag="p" className="ms-role" />
+            </div>
+          </div>
           <ul className="ms-contacts">
             {CONTACTS.map((c) => (
               <li key={c.label}>
