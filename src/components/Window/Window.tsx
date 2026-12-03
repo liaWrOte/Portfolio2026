@@ -45,7 +45,11 @@ const Window: React.FC<WindowProps> = ({
   currentPath,
   openFolder
 }) => {
-  const boxRef = useRef(null);
+  const boxRef        = useRef(null);
+  const contactRef    = useRef(null);
+  const stolifyRef    = useRef(null);
+  const artquizRef    = useRef(null);
+  const settingsRef   = useRef(null);
 
   const getDefaultPosition = (windowId?: string) => {
     if (position && typeof position === 'object') return position;
@@ -254,8 +258,10 @@ const Window: React.FC<WindowProps> = ({
           onStart={() => handleZIndex('contact_me')}
           handle={'.window-header-container'}
           defaultPosition={contactPos}
+          nodeRef={contactRef}
         >
           <div
+            ref={contactRef}
             className="window level-class-fourth"
             role="dialog"
             aria-modal="true"
@@ -281,8 +287,10 @@ const Window: React.FC<WindowProps> = ({
           onStart={() => handleZIndex('stolify')}
           handle={'.window-header-container'}
           defaultPosition={stolifyPos}
+          nodeRef={stolifyRef}
         >
           <div
+            ref={stolifyRef}
             className="window level-class-fourth stolify-main-window"
             role="dialog"
             aria-modal="true"
@@ -311,8 +319,10 @@ const Window: React.FC<WindowProps> = ({
           onStart={() => handleZIndex('artquiz')}
           handle={'.window-header-container'}
           defaultPosition={artquizPos}
+          nodeRef={artquizRef}
         >
           <div
+            ref={artquizRef}
             className="window level-class-fourth artquiz-main-window"
             role="dialog"
             aria-modal="true"
@@ -340,8 +350,10 @@ const Window: React.FC<WindowProps> = ({
           onStart={() => handleZIndex('settings')}
           handle={'.window-header-container'}
           defaultPosition={settingsPos}
+          nodeRef={settingsRef}
         >
           <div
+            ref={settingsRef}
             className="window settings-window"
             role="dialog"
             aria-modal="true"
