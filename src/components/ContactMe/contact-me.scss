@@ -85,12 +85,33 @@
 }
 
 // ─── Identity card ────────────────────────────────────────────────
+.cm-photo {
+  width: 140px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center top;
+  border-right: 1px solid rgba($dark-brown, 0.2);
+  align-self: stretch;
+}
+
+.cm-card-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .cm-card-inner {
   border: 2px solid $dark-brown;
-  padding: 1.4rem 1.8rem 1.2rem;
+  padding: 0;
   position: relative;
   background: $cray;
   box-shadow: 6px 6px 0 $orange, 6px 6px 0 2px $dark-brown;
+  display: flex;
+  overflow: hidden;
+
+  .cm-card-text {
+    padding: 1.4rem 1.8rem 1.2rem;
+  }
 
   // Pixel squares at corners
   &::before,

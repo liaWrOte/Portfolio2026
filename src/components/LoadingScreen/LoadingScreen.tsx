@@ -10,55 +10,38 @@ interface Props {
 const lines = [
   { text: 'INITIALISATION DU PORTFOLIO', status: 'COMPLETED', type: 'success' },
   { text: 'VÉRIFICATION DE LA MÉMOIRE', status: 'OK', type: 'success' },
-  { text: 'CHARGEMENT DU NOYAU', status: 'COMPLETED', type: 'success' },
   { text: 'CHARGEMENT DES PILOTES GRAPHIQUES', status: 'OK', type: 'success' },
   { text: 'DÉTECTION DES PÉRIPHÉRIQUES', status: '4 FOUND', type: 'success' },
   { text: 'CHARGEMENT DES PROJETS', status: '3 FOUND', type: 'success' },
-  { text: 'IMPORT STOLIFY', status: 'COMPLETED', type: 'success' },
-  { text: 'IMPORT ARTQUIZ', status: 'COMPLETED', type: 'success' },
-  { text: 'IMPORT PORTFOLIO2026', status: 'COMPLETED', type: 'success' },
   { text: 'VÉRIFICATION DU CSS', status: 'OK', type: 'success' },
   { text: 'VÉRIFICATION DU TYPESCRIPT', status: 'WARNING, TOO STRICT', type: 'warning' },
-  { text: 'COMPILATION SASS', status: 'OK', type: 'success' },
-  { text: 'CHARGEMENT DES ANIMATIONS GSAP', status: 'COMPLETED', type: 'success' },
-  { text: 'CONNEXION AU SERVEUR STRAPI', status: 'SUCCESS', type: 'success' },
-  { text: 'SYNCHRONISATION DES DONNÉES', status: 'COMPLETED', type: 'success' },
+  { text: 'CHARGEMENT DES COMPÉTENCES REACT', status: 'OK', type: 'success' },
   { text: 'CHARGEMENT DES CHATS', status: 'NOT FOUND', type: 'warning' },
   { text: 'SCAN DES BUGS', status: 'NOT FOUND', type: 'warning' },
   { text: 'ACTIVATION DU MODE SOMBRE', status: 'PERMISSION DENIED', type: 'error' },
   { text: 'CONNEXION À LA LUNE', status: 'TIMEOUT', type: 'error' },
   { text: 'SCAN INSTAGRAM', status: 'WARNING, TOO MUCH CAT CONTENT', type: 'warning' },
-  { text: 'TÉLÉCHARGEMENT DES EXCUSES', status: 'NOT FOUND', type: 'warning' },
-  { text: 'VÉRIFICATION DU WIFI', status: 'OK', type: 'success' },
-  { text: 'CHARGEMENT DES FONTS', status: 'MONOSPACE ONLY', type: 'success' },
-  { text: 'CHARGEMENT DES ICÔNES', status: 'COMPLETED', type: 'success' },
-  { text: 'INITIALISATION DU SYSTÈME DE FICHIERS', status: 'COMPLETED', type: 'success' },
-  { text: 'VÉRIFICATION DES DROITS UTILISATEUR', status: 'GRANTED', type: 'success' },
-  { text: 'CHARGEMENT DES COMPÉTENCES REACT', status: 'OK', type: 'success' },
-  { text: 'CHARGEMENT DES COMPÉTENCES REDUX', status: 'OK', type: 'success' },
-  { text: 'CHARGEMENT DES COMPÉTENCES SASS', status: 'OK', type: 'success' },
-  { text: 'CHARGEMENT DES COMPÉTENCES NODE', status: 'OK', type: 'success' },
-  { text: 'CHARGEMENT DES COMPÉTENCES FIGMA', status: 'OK', type: 'success' },
-  { text: 'INSTALLATION DE LA PATIENCE', status: 'FAILED', type: 'error' },
   { text: 'CHARGEMENT DU CV', status: 'COMPLETED', type: 'success' },
-  { text: 'MISE EN CACHE DES ASSETS', status: 'COMPLETED', type: 'success' },
-  { text: 'OPTIMISATION DES IMAGES', status: 'OK', type: 'success' },
-  { text: 'PRÉCHARGEMENT DES FENÊTRES', status: 'COMPLETED', type: 'success' },
-  { text: 'CHARGEMENT DU FOND NUAGEUX', status: 'OK', type: 'success' },
-  { text: 'CHARGEMENT DU PAYSAGE', status: 'OK', type: 'success' },
-  { text: 'RÉCUPÉRATION DES DONNÉES MÉTÉO', status: 'PERMISSION DENIED', type: 'error' },
-  { text: 'ACTIVATION DES RACCOURCIS CLAVIER', status: 'COMPLETED', type: 'success' },
-  { text: 'CHARGEMENT DE LA BARRE DES TÂCHES', status: 'COMPLETED', type: 'success' },
-  { text: 'INDEXATION DES FICHIERS', status: 'COMPLETED', type: 'success' },
-  { text: 'VÉRIFICATION ANTIVIRUS AVAST', status: 'WARNING, BLOCKING SSL', type: 'warning' },
-  { text: 'INITIALISATION DU BUREAU', status: 'READY', type: 'success' }
+  { text: 'VÉRIFICATION DES DROITS UTILISATEUR', status: 'GRANTED', type: 'success' },
+  { text: 'INITIALISATION DU BUREAU', status: 'READY', type: 'success' },
 ];
 
-const STAGGER = 0.1;
+const STAGGER = 0.09;
 
 const LoadingScreen: React.FC<Props> = ({ onComplete }) => {
   const screenRef = useRef<HTMLDivElement>(null);
   const messagesRef = useRef<HTMLDivElement>(null);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
+
+  const handleSkip = () => {
+    tlRef.current?.kill();
+    const screen = screenRef.current;
+    if (screen) {
+      gsap.to(screen, { opacity: 0, duration: 0.2, onComplete });
+    } else {
+      onComplete();
+    }
+  };
 
   useEffect(() => {
     const screen = screenRef.current;
@@ -69,23 +52,17 @@ const LoadingScreen: React.FC<Props> = ({ onComplete }) => {
     if (!lineEls.length) return;
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(lineEls, { opacity: 1 });
-      const tl = gsap.timeline();
-      tl.to(screen, { opacity: 0, duration: 0.1 }, '+=0.3');
-      tl.call(onComplete);
-      return () => { tl.kill(); };
+      onComplete();
+      return;
     }
 
     gsap.set(lineEls, { opacity: 0 });
 
     const tl = gsap.timeline();
+    tlRef.current = tl;
 
-    // Phase 1: lines appear one by one
     tl.to(lineEls, { opacity: 1, stagger: STAGGER, duration: 0 });
 
-    // Phase 2: auto-scroll when lines overflow
-    // Scroll starts when the area is full, synchronized
-    // with the appearance of the following lines.
     const lineHeight = lineEls[0].offsetHeight + 6;
     const wrapper = messages.parentElement as HTMLElement;
     const availableHeight = wrapper.clientHeight;
@@ -96,28 +73,14 @@ const LoadingScreen: React.FC<Props> = ({ onComplete }) => {
     if (totalScrollPx > 0) {
       const fadeEl = messages.parentElement?.querySelector('.loading-messages-fade');
       gsap.set(fadeEl, { opacity: 0 });
-
-      // The fade appears when the scroll starts
       tl.to(fadeEl, { opacity: 1, duration: 0.4 }, visibleCount * STAGGER);
-
-      tl.to(
-        messages,
-        {
-          y: -totalScrollPx,
-          duration: overflowLines * STAGGER,
-          ease: 'none'
-        },
-        visibleCount * STAGGER
-      );
+      tl.to(messages, { y: -totalScrollPx, duration: overflowLines * STAGGER, ease: 'none' }, visibleCount * STAGGER);
     }
 
-    // Phase 3: fade out
-    tl.to(screen, { opacity: 0, duration: 0.5 }, `+=${0.8}`);
+    tl.to(screen, { opacity: 0, duration: 0.5 }, `+=${0.6}`);
     tl.call(onComplete);
 
-    return () => {
-      tl.kill();
-    };
+    return () => { tl.kill(); };
   }, [onComplete]);
 
   return (
@@ -131,6 +94,9 @@ const LoadingScreen: React.FC<Props> = ({ onComplete }) => {
           <p>Copyright (C) Sandrine MZE</p>
           <p className="loading-path">C:\portfolio\lia_</p>
         </div>
+        <button className="loading-skip" onClick={handleSkip} type="button">
+          Passer ›
+        </button>
       </div>
 
       <div className="loading-messages-wrapper">

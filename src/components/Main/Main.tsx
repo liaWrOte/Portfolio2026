@@ -185,12 +185,21 @@ const _initPath = window.location.pathname.replace(/\/$/, '');
 const isDeepLink =
   Object.keys(DEEP_LINKS).includes(_initPath) ||
   /^\/(projets|projects)(\/|$)/.test(_initPath);
+const hasVisited = localStorage.getItem('lia_os_visited') === 'true';
 
 const Main: React.FC<MainProps> = ({ fetchProjects, fileSystem, loadingState }) => {
-  const [showLoader, setShowLoader] = useState(!isDeepLink);
+  const [showLoader, setShowLoader] = useState(!isDeepLink && !hasVisited);
   const [desktopReady, setDesktopReady] = useState(false);
   const desktopRef = useRef<HTMLDivElement>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const dispatch = useDispatch();
+
+  // Auto-open contact.me on desktop load (not on deep links)
+  useEffect(() => {
+    if (!showLoader && !isDeepLink) {
+      dispatch(openWindow('contact_me' as any));
+    }
+  }, [showLoader]);
 
   useEffect(() => {
     fetchProjects();
@@ -257,7 +266,12 @@ const Main: React.FC<MainProps> = ({ fetchProjects, fileSystem, loadingState }) 
     gsap.to(desktopRef.current, { opacity: 1, duration: rm ? 0 : 0.5, ease: 'power2.out' });
   }, [desktopReady]);
 
-  if (showLoader) return <LoadingScreen onComplete={() => setShowLoader(false)} />;
+  if (showLoader) return (
+    <LoadingScreen onComplete={() => {
+      localStorage.setItem('lia_os_visited', 'true');
+      setShowLoader(false);
+    }} />
+  );
   if (loadingState) return null;
   if (fileSystem === null) return null;
 

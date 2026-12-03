@@ -17,6 +17,23 @@
   margin-bottom: 2.5rem;
 }
 
+.loading-skip {
+  margin-left: auto;
+  background: none;
+  border: 1px solid #e8e1d7;
+  color: #e8e1d7;
+  font-family: monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+
+  &:hover { opacity: 1; }
+  &:focus-visible { outline: 2px solid #e6a934; outline-offset: 2px; }
+}
+
 .loading-logo {
   width: 90px;
   height: 90px;

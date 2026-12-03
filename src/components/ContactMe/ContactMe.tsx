@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useTranslation } from '../../contexts/LanguageContext';
 import ScrambleText from '../ScrambleText/ScrambleText';
+import cvPhoto from '../assets/img/cv/photo_portrait.webp';
 import './contact-me.scss';
 
 const CONTACTS = [
@@ -44,12 +45,15 @@ const ContactMe: React.FC = () => {
       {/* Identity card */}
       <section className="cm-card cm-in">
         <div className="cm-card-inner">
-          <h1 className="cm-name">SANDRINE M'ZE</h1>
-          <ScrambleText text={t('developer')} tag="p" className="cm-role" />
-          <div className="cm-traffic-lights">
-            <span className="cm-light cm-red" />
-            <span className="cm-light cm-yellow" />
-            <span className="cm-light cm-green" />
+          <img src={cvPhoto} alt="Sandrine M'Ze" className="cm-photo" />
+          <div className="cm-card-text">
+            <h1 className="cm-name">SANDRINE M'ZE</h1>
+            <ScrambleText text={t('developer')} tag="p" className="cm-role" />
+            <div className="cm-traffic-lights">
+              <span className="cm-light cm-red" />
+              <span className="cm-light cm-yellow" />
+              <span className="cm-light cm-green" />
+            </div>
           </div>
         </div>
       </section>
