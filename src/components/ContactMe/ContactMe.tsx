@@ -6,9 +6,12 @@ import ScrambleText from '../ScrambleText/ScrambleText';
 import cvPhoto from '../assets/img/cv/photo_portrait.webp';
 import './contact-me.scss';
 
+const LIGHTHOUSE_HREF = 'https://googlechrome.github.io/lighthouse/viewer/?psiurl=https%3A%2F%2Fsandrinemze.netlify.app%2Fcontact.me&strategy=desktop&category=performance&category=accessibility&category=best-practices&locale=fr&utm_source=lh-chrome-ext';
+
 const CONTACTS = [
   { num: '02', label: 'LINKEDIN', value: '/in/sandrine-mze', href: 'https://www.linkedin.com/in/sandrinemze/' },
-  { num: '03', label: 'GITHUB', value: 'github.com/liaWrOte', href: 'https://github.com/liaWrOte' }
+  { num: '03', label: 'GITHUB', value: 'github.com/liaWrOte', href: 'https://github.com/liaWrOte' },
+  { num: '04', label: 'LIGHTHOUSE', value: '95 perf · 100 a11y · 100 bp', href: LIGHTHOUSE_HREF },
 ];
 
 const ContactMe: React.FC = () => {
