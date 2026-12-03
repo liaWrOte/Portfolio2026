@@ -7,13 +7,15 @@ import './components/assets/scss/index.scss';
 import reportWebVitals from './reportWebVitals';
 import store from './store';
 import { Provider } from 'react-redux';
-console.log(`
-  ┌─────────────────────────────┐
-  │  crafted by Sandrine MZE    │
-  │  React · TypeScript · Sass  │
-  │  → github.com/liaWrOte      │
-  └─────────────────────────────┘
-`);
+console.log(
+  '%c┌─────────────────────────────────────┐\n'
++ '│  crafted by Sandrine M\'ZE            │\n'
++ '│  React · TypeScript · Sass           │\n'
++ '│  Lighthouse  95 perf · 100 a11y      │\n'
++ '│  → sandrinemze@gmail.com             │\n'
++ '└─────────────────────────────────────┘',
+  'color: #d45514; font-family: monospace; line-height: 1.6;'
+);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
