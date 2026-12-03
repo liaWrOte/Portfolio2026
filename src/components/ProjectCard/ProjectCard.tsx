@@ -285,7 +285,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, isSelected 
         )}
 
         {/* Project title */}
-        <ScrambleText text={getLocalizedContent(fsNode, 'name')} tag="h1" className="project-title" />
+        <ScrambleText text={getLocalizedContent(fsNode, 'name')} tag="h1" className="project-title" tabIndex={-1} />
 
         {/* Project description */}
         {pitch && (

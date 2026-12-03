@@ -169,6 +169,42 @@ const URLSyncHandler = () => {
     if (window.location.pathname.replace(/\/$/, '') !== newPath) {
       window.history.pushState(null, '', newPath);
     }
+
+    // Dynamic page title
+    const base = 'Sandrine M\'ZE';
+    const proj  = language === 'en' ? 'Projects' : 'Projets';
+    let title = base;
+
+    if (openWindows.includes('projets')) {
+      const fs = language === 'en' && fileSystemEn ? fileSystemEn : fileSystem;
+      const currentPath: string[] = navigation?.currentPath ?? ['root'];
+
+      if (windowView === 'project' && fs) {
+        const projectId = String(currentPath[currentPath.length - 1] ?? '');
+        let projNode: any = null;
+        for (const cat of (fs.children ?? [])) {
+          const found = cat.children?.find((p: any) => String(p.id) === projectId);
+          if (found) { projNode = found; break; }
+        }
+        title = projNode ? `${projNode.name} — ${proj} — ${base}` : `${proj} — ${base}`;
+      } else if (windowView === 'folder') {
+        const catId = String(currentPath[currentPath.length - 1] ?? '');
+        const catNode = fs?.children?.find((c: any) => String(c.id) === catId || c.id === catId);
+        title = catNode ? `${catNode.name} — ${proj} — ${base}` : `${proj} — ${base}`;
+      } else {
+        title = `${proj} — ${base}`;
+      }
+    } else if (openWindows.includes('contact_me')) {
+      title = `Contact — ${base}`;
+    } else if (openWindows.includes('artquiz')) {
+      title = `ArtQuiz — ${base}`;
+    } else if (openWindows.includes('stolify')) {
+      title = `Stolify — ${base}`;
+    } else if (openWindows.includes('settings')) {
+      title = `${language === 'en' ? 'Settings' : 'Paramètres'} — ${base}`;
+    }
+
+    document.title = title;
   }, [openWindows, windowView, navigation, fileSystem, fileSystemEn, language]);
 
   return null;

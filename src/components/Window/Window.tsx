@@ -65,6 +65,34 @@ const Window: React.FC<WindowProps> = ({
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Focus trap: Tab/Shift+Tab cycles within the focused dialog window
+  useEffect(() => {
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return;
+      const dialog = (document.activeElement as HTMLElement)?.closest<HTMLElement>('[role="dialog"]');
+      if (!dialog) return;
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null && !el.closest('[aria-hidden="true"]'));
+
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last  = focusable[focusable.length - 1];
+
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+      }
+    };
+
+    document.addEventListener('keydown', handleTab);
+    return () => document.removeEventListener('keydown', handleTab);
+  }, []);
+
   const zIndexCounterRef = useRef(1);
   const [zIndexes, setZIndexes] = useState<Record<string, number>>({});
 
@@ -83,19 +111,6 @@ const Window: React.FC<WindowProps> = ({
     newlyOpened.forEach((id) => bringToFront(id));
     prevOpenWindowsRef.current = openWindows || [];
 
-    // Move focus to the first focusable element of the newly opened window
-    if (newlyOpened.length > 0) {
-      const windowId = newlyOpened[newlyOpened.length - 1];
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          const windowEl = document.querySelector<HTMLElement>(`[data-window-id="${windowId}"]`);
-          const focusable = windowEl?.querySelector<HTMLElement>(
-            'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
-          );
-          focusable?.focus();
-        });
-      });
-    }
   }, [openWindows]);
 
   useEffect(() => {
@@ -115,7 +130,15 @@ const Window: React.FC<WindowProps> = ({
   const rightPaneRef = useRef<HTMLDivElement>(null);
   const displayedId = (activeProject ?? node)?.id;
   useEffect(() => {
-    if (rightPaneRef.current) rightPaneRef.current.scrollTop = 0;
+    if (!rightPaneRef.current) return;
+    rightPaneRef.current.scrollTop = 0;
+    // Move focus to the project title when navigating into a project
+    if (view === 'project') {
+      requestAnimationFrame(() => {
+        const title = rightPaneRef.current?.querySelector<HTMLElement>('.project-title');
+        title?.focus();
+      });
+    }
   }, [displayedId]);
 
   const getWindowLabel = (windowId) => {

@@ -21,9 +21,10 @@ interface ScrambleTextProps {
   text: string;
   className?: string;
   tag?: keyof JSX.IntrinsicElements;
+  tabIndex?: number;
 }
 
-const ScrambleText: React.FC<ScrambleTextProps> = ({ text, className, tag: Tag = 'span' }) => {
+const ScrambleText: React.FC<ScrambleTextProps> = ({ text, className, tag: Tag = 'span', tabIndex }) => {
   const { language } = useTranslation();
   const [displayed, setDisplayed] = useState(text);
   const prevLangRef = useRef(language);
@@ -60,7 +61,7 @@ const ScrambleText: React.FC<ScrambleTextProps> = ({ text, className, tag: Tag =
   // the final text via a visually-hidden span instead.
   const isHeading = /^h[1-6]$/.test(Tag as string);
   if (isHeading) {
-    return <Tag className={className} aria-label={text}>{displayed}</Tag>;
+    return <Tag className={className} aria-label={text} tabIndex={tabIndex}>{displayed}</Tag>;
   }
   return (
     <>

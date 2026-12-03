@@ -102,6 +102,10 @@ export const Desktop = ({ displayWindowItem, displayImageItem, displayWindow, ..
 
     if (prefersReducedMotionRef.current) {
       if (windowEl) windowEl.style.visibility = '';
+      const focusable = windowEl?.querySelector<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      focusable?.focus();
       return;
     }
 
@@ -138,6 +142,10 @@ export const Desktop = ({ displayWindowItem, displayImageItem, displayWindow, ..
       ease: 'power2.out',
       onComplete: () => {
         if (windowEl) windowEl.style.visibility = '';
+        const focusable = windowEl?.querySelector<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        focusable?.focus();
       }
     });
   }, [iconPosition, windowItemId, openWindows]);
