@@ -23,9 +23,9 @@ const App: React.FC = () => {
         <div className="crt-overlay" aria-hidden="true" />
         <div className="App">
           <MobileScreen />
-          <div id="main-content" className="desktop-only">
+          <main id="main-content" className="desktop-only">
             <Main />
-          </div>
+          </main>
         </div>
       </LanguageProvider>
     </SettingsProvider>
